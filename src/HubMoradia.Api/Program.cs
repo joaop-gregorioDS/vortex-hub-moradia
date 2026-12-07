@@ -78,7 +78,7 @@ using (var scope = app.Services.CreateScope())
 app.Use(async (ctx, next) =>
 {
     var h = ctx.Response.Headers;
-    h["X-Content-Type-Options"] = "nosniff"; h["X-Frame-Options"] = "DENY"; h["Referrer-Policy"] = "no-referrer";
+    h["X-Content-Type-Options"] = "nosniff"; h["X-Frame-Options"] = "DENY"; h["Referrer-Policy"] = "strict-origin-when-cross-origin";
     h["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
     await next();
 });

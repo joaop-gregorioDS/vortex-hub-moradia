@@ -103,7 +103,7 @@ export class MapView {
       const pts = this.points();
       if (!pts.length) return;
       const map = this.map = L.map(this.el().nativeElement, { scrollWheelZoom: false });
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 18 }).addTo(map);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 18 }).addTo(map);
       const markers = pts.map(p => {
         const color = p.status === 'Concluido' ? '#1f8a5b' : p.late ? '#ad002b' : '#ae1269';
         const m = L.circleMarker([p.lat, p.lng], { radius: 9, color: '#fff', weight: 3, fillColor: color, fillOpacity: 1 }).addTo(map);
