@@ -11,5 +11,6 @@ export const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency',
 @Pipe({ name: 'role' }) export class RolePipe implements PipeTransform { transform(v?: string | null) { return v ? (ROLE_LABEL[v] ?? v) : ''; } }
 @Pipe({ name: 'status' }) export class StatusPipe implements PipeTransform { transform(v?: string | null) { return v ? (STATUS_LABEL[v] ?? v) : ''; } }
 @Pipe({ name: 'brl' }) export class BrlPipe implements PipeTransform { transform(v: number) { return brl(v); } }
+@Pipe({ name: 'num' }) export class NumPipe implements PipeTransform { transform(v?: number | null) { return v == null ? '' : v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }); } }
 
-export const PIPES = [DatePipePt, DateTimePipePt, RolePipe, StatusPipe, BrlPipe];
+export const PIPES = [DatePipePt, DateTimePipePt, RolePipe, StatusPipe, BrlPipe, NumPipe];

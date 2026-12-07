@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { AuthService, errMsg } from '../core/auth';
-import { BrlPipe, DatePipePt, DateTimePipePt, RolePipe } from '../core/format';
+import { BrlPipe, DatePipePt, DateTimePipePt, NumPipe, RolePipe } from '../core/format';
 import { AuditEntry, Catalog, Project, Workflow, WorkflowStep } from '../core/models';
 import { Icon, Progress, Toast } from '../shared/ui';
 
@@ -212,7 +212,7 @@ interface Evidence {
 }
 @Component({
   selector: 'hm-evidence',
-  imports: [Progress, BrlPipe],
+  imports: [Progress, BrlPipe, NumPipe],
   template: `
   <div class="top"><div><h1>Evidências e marcos</h1><p>Indicadores para decidir a evolução do piloto: retrabalho, previsibilidade e visibilidade.</p></div></div>
   @if (data.value(); as d) {
@@ -221,9 +221,9 @@ interface Evidence {
       @for (i of d.indicators; track i.key) {
         <div class="card sm stack">
           <div class="muted small">{{ i.label }}</div>
-          <div class="row between"><div class="kpi"><span class="v">{{ i.measured }}{{ i.unit === '%' ? '%' : '' }}</span><span class="l">medido na PoC</span></div>
-            <span class="chip" [class.ok]="good(i)" [class.warn]="!good(i)">{{ i.unit === '%' ? 'hipótese: ' + i.baseline + '%' : 'base: ' + i.baseline }}</span></div>
-          @if (i.unit === '%') { <hm-progress [value]="i.measured" /><div class="small muted">Meta do piloto: {{ i.goal }}%</div> }
+          <div class="row between"><div class="kpi"><span class="v">{{ i.measured | num }}{{ i.unit === '%' ? '%' : '' }}</span><span class="l">medido na PoC</span></div>
+            <span class="chip" [class.ok]="good(i)" [class.warn]="!good(i)">{{ i.unit === '%' ? 'hipótese: ' + (i.baseline | num) + '%' : 'base: ' + (i.baseline | num) }}</span></div>
+          @if (i.unit === '%') { <hm-progress [value]="i.measured" /><div class="small muted">Meta do piloto: {{ i.goal | num }}%</div> }
         </div>
       }
     </div>

@@ -2,13 +2,13 @@ import { httpResource } from '@angular/common/http';
 import { Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { fmtDate } from '../core/format';
-import { DatePipePt } from '../core/format';
+import { DatePipePt, NumPipe } from '../core/format';
 import { Dashboard } from '../core/models';
 import { AreaChart, BarList, MapView, Ring } from '../shared/ui';
 
 @Component({
   selector: 'hm-dashboard',
-  imports: [AreaChart, BarList, MapView, Ring, DatePipePt],
+  imports: [AreaChart, BarList, MapView, Ring, DatePipePt, NumPipe],
   template: `
   <div class="top"><div><h1>Painel gerencial</h1><p>Visão consolidada, em tempo real, de todos os empreendimentos e etapas do seu perfil.</p></div></div>
   @if (data.error()) { <div class="err">Não foi possível carregar o painel.</div> }
@@ -27,7 +27,7 @@ import { AreaChart, BarList, MapView, Ring } from '../shared/ui';
         <div class="row" style="justify-content:space-around">
           <hm-ring [value]="d.onTimePct" label="no prazo" />
           <div class="stack">
-            <div><div class="muted small">Tempo médio por etapa</div><b style="font-size:22px">{{ d.avgStepDays }} dias</b></div>
+            <div><div class="muted small">Tempo médio por etapa</div><b style="font-size:22px">{{ d.avgStepDays | num }} dias</b></div>
             <div><div class="muted small">Processos com retrabalho</div><b style="font-size:22px">{{ d.reworkRatePct }}%</b></div>
           </div>
         </div>
