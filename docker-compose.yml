@@ -1,0 +1,52 @@
+# Vortex Hub Moradia — execução com PostgreSQL + IdP OIDC de demonstração (Keycloak).
+# Em produção real o Keycloak é substituído pelo IdP corporativo (Entra ID, Keycloak da CAIXA etc.):
+# basta ajustar Sso__Authority / ClientId / ClientSecret.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: hubmoradia
+      POSTGRES_USER: hub
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hub -d hubmoradia"]
+      interval: 3s
+      retries: 20
+    restart: unless-stopped
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    command: start-dev --import-realm
+    environment:
+      KC_HTTP_RELATIVE_PATH: /sso
+      KC_HOSTNAME: ${SSO_PUBLIC_URL:-http://localhost:8092/sso}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY_HEADERS: xforwarded
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:?defina KC_ADMIN_PASSWORD no .env}
+      JAVA_OPTS_KC_HEAP: "-Xms256m -Xmx768m"
+    volumes: ["./deploy/keycloak/hub-realm.json:/opt/keycloak/data/import/hub-realm.json:ro"]  # IdP de demo: estado reimportado a cada recriação
+    ports: ["127.0.0.1:${SSO_PORT:-8092}:8080"]   # só local; o Nginx do host expõe /sso/
+    restart: unless-stopped
+  app:
+    build: .
+    depends_on:
+      db: { condition: service_healthy }
+      keycloak: { condition: service_started }
+    environment:
+      ConnectionStrings__Hub: Host=db;Database=hubmoradia;Username=hub;Password=${DB_PASSWORD}
+      Jwt__Key: ${JWT_KEY:?defina JWT_KEY (32+ caracteres) no .env}
+      Storage__Path: /data/files
+      Demo: "true"   # modo demonstração (atalho de login). Use false em produção real.
+      Sso__Enabled: "true"
+      Sso__ProviderName: "SSO corporativo (OIDC)"
+      Sso__Authority: ${SSO_PUBLIC_URL:-http://localhost:8092/sso}/realms/hub
+      Sso__InternalAuthority: http://keycloak:8080/sso/realms/hub
+      Sso__ClientId: hub-moradia
+      Sso__ClientSecret: ${SSO_CLIENT_SECRET:-demo-client-secret-troque-em-producao}
+      Sso__RequireMfa: ${SSO_REQUIRE_MFA:-false}   # produção: true (o IdP deve comprovar MFA via claim amr)
+    volumes: [files:/data/files]
+    ports: ["127.0.0.1:${HUB_PORT:-8090}:8080"]  # só local; o Nginx do host faz o proxy (8080 já é do bankcore)
+    restart: unless-stopped
+volumes: { pgdata: {}, files: {} }

@@ -1,0 +1,201 @@
+{
+  "realm": "hub",
+  "enabled": true,
+  "displayName": "Vortex Hub Moradia — SSO (demonstração)",
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "clients": [
+    {
+      "clientId": "hub-moradia",
+      "name": "Hub Moradia B2G",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "demo-client-secret-troque-em-producao",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "https://hub-moradia.vortexsoftware.tech/api/auth/sso/callback",
+        "http://localhost:5280/api/auth/sso/callback",
+        "http://localhost:8090/api/auth/sso/callback",
+        "http://localhost:8093/api/auth/sso/callback"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "gestor@demo.hub",
+      "email": "gestor@demo.hub",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Gestora do Hub",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Vortex@2026",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "financeiro@demo.hub",
+      "email": "financeiro@demo.hub",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Analista do Agente Financeiro",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Vortex@2026",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "analista@vilanova.demo",
+      "email": "analista@vilanova.demo",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Analista Municipal Vila Nova",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Vortex@2026",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "analista@santaaurora.demo",
+      "email": "analista@santaaurora.demo",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Analista Municipal Santa Aurora",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Vortex@2026",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "analista@portoverde.demo",
+      "email": "analista@portoverde.demo",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Analista Municipal Porto Verde",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Vortex@2026",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "concessionaria@vilanova.demo",
+      "email": "concessionaria@vilanova.demo",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Concessionária de Água e Energia",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Vortex@2026",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "orgao@vilanova.demo",
+      "email": "orgao@vilanova.demo",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Órgão Ambiental e Bombeiros",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Vortex@2026",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "orgao@santaaurora.demo",
+      "email": "orgao@santaaurora.demo",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Órgão Ambiental e Bombeiros",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Vortex@2026",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "incorporadora@cerrado.demo",
+      "email": "incorporadora@cerrado.demo",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Incorporadora Cerrado",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Vortex@2026",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "rt@cerrado.demo",
+      "email": "rt@cerrado.demo",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Responsável Técnico Cerrado",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Vortex@2026",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "incorporadora@horizonte.demo",
+      "email": "incorporadora@horizonte.demo",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Incorporadora Horizonte",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Vortex@2026",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}

@@ -41,24 +41,24 @@ interface Demo { email: string; name: string; role: string }
             @if (demo().length) {
               <div class="field">
                 <label for="demo">Perfil de demonstração</label>
-                <select id="demo" class="input" name="demo" [ngModel]="email" (ngModelChange)="pick($event)">
+                <select id="demo" class="input" name="demo" [ngModel]="email()" (ngModelChange)="pick($event)">
                   <option value="">Selecione um perfil…</option>
                   @for (d of demo(); track d.email) { <option [value]="d.email">{{ d.role | role }} — {{ d.name }}</option> }
                 </select>
               </div>
             }
-            <div class="field"><label for="email">E-mail</label><input id="email" name="email" class="input" type="email" autocomplete="username" [(ngModel)]="email" required /></div>
-            <div class="field"><label for="pw">Senha</label><input id="pw" name="pw" class="input" type="password" autocomplete="current-password" [(ngModel)]="password" required /></div>
+            <div class="field"><label for="email">E-mail</label><input id="email" name="email" class="input" type="email" autocomplete="username" [ngModel]="email()" (ngModelChange)="email.set($event)" required /></div>
+            <div class="field"><label for="pw">Senha</label><input id="pw" name="pw" class="input" type="password" autocomplete="current-password" [ngModel]="password()" (ngModelChange)="password.set($event)" required /></div>
             @if (err()) { <div class="err" role="alert">{{ err() }}</div> }
             <button class="btn" [disabled]="busy()">Continuar</button>
           </form>
         } @else {
           <form class="stack" (ngSubmit)="step2()">
             <p class="muted" style="margin:0">Informe o código de 6 dígitos do seu aplicativo autenticador (MFA).</p>
-            <div class="field"><label for="code">Código MFA</label><input id="code" name="code" class="input" inputmode="numeric" maxlength="6" [(ngModel)]="code" required /></div>
+            <div class="field"><label for="code">Código MFA</label><input id="code" name="code" class="input" inputmode="numeric" maxlength="6" [ngModel]="code()" (ngModelChange)="code.set($event)" required /></div>
             @if (hint()) {
               <div class="notice">Modo demonstração — código atual: <b class="mono">{{ hint() }}</b>
-                <button type="button" class="btn ghost sm" (click)="code = hint()!">Preencher</button></div>
+                <button type="button" class="btn ghost sm" (click)="code.set(hint()!)">Preencher</button></div>
             }
             @if (err()) { <div class="err" role="alert">{{ err() }}</div> }
             <button class="btn" [disabled]="busy()">Entrar</button>
@@ -74,7 +74,8 @@ export class Login implements OnInit {
   private auth = inject(AuthService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
-  email = ''; password = ''; code = '';
+  // Signals: com Angular zoneless, mudanças assíncronas precisam ser reativas para renderizar.
+  email = signal(''); password = signal(''); code = signal('');
   demo = signal<Demo[]>([]);
   sso = signal<{ enabled: boolean; name: string } | null>(null);
   mfaToken = signal<string | null>(null);
@@ -90,24 +91,24 @@ export class Login implements OnInit {
   }
 
   async pick(email: string) {
-    this.email = email; this.err.set(null);
+    this.email.set(email); this.err.set(null);
     if (!email) return;
-    try { this.password = (await firstValueFrom(this.http.get<{ password: string }>(`/api/auth/demo-code?email=${encodeURIComponent(email)}`))).password; } catch { /* noop */ }
+    try { this.password.set((await firstValueFrom(this.http.get<{ password: string }>(`/api/auth/demo-code?email=${encodeURIComponent(email)}`))).password); } catch { /* noop */ }
   }
 
   async step1() {
     this.busy.set(true); this.err.set(null);
     try {
-      const r = await firstValueFrom(this.http.post<{ mfaToken: string }>('/api/auth/login', { email: this.email, password: this.password }));
+      const r = await firstValueFrom(this.http.post<{ mfaToken: string }>('/api/auth/login', { email: this.email(), password: this.password() }));
       this.mfaToken.set(r.mfaToken);
-      if (this.demo().length) this.hint.set((await firstValueFrom(this.http.get<{ code: string }>(`/api/auth/demo-code?email=${encodeURIComponent(this.email)}`))).code);
+      if (this.demo().length) this.hint.set((await firstValueFrom(this.http.get<{ code: string }>(`/api/auth/demo-code?email=${encodeURIComponent(this.email())}`))).code);
     } catch (e) { this.err.set(errMsg(e)); } finally { this.busy.set(false); }
   }
 
   async step2() {
     this.busy.set(true); this.err.set(null);
     try {
-      const r = await firstValueFrom(this.http.post<{ token: string; user: User }>('/api/auth/mfa', { mfaToken: this.mfaToken(), code: this.code }));
+      const r = await firstValueFrom(this.http.post<{ token: string; user: User }>('/api/auth/mfa', { mfaToken: this.mfaToken(), code: this.code() }));
       this.auth.signIn(r.token, r.user); this.router.navigateByUrl('/');
     } catch (e) { this.err.set(errMsg(e)); } finally { this.busy.set(false); }
   }
