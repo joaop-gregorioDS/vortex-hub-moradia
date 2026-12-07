@@ -1,0 +1,13 @@
+bin/
+obj/
+App_Data/
+node_modules/
+dist/
+.angular/
+.vs/
+*.user
+wwwroot/
+.env
+test-results/
+playwright-report/
+TestResults/

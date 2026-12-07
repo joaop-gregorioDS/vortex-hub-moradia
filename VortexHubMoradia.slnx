@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HubMoradia.Api/HubMoradia.Api.csproj" />
+    <Project Path="src/HubMoradia.Application/HubMoradia.Application.csproj" />
+    <Project Path="src/HubMoradia.Domain/HubMoradia.Domain.csproj" />
+    <Project Path="src/HubMoradia.Infrastructure/HubMoradia.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HubMoradia.IntegrationTests/HubMoradia.IntegrationTests.csproj" />
+    <Project Path="tests/HubMoradia.UnitTests/HubMoradia.UnitTests.csproj" />
+  </Folder>
+</Solution>
