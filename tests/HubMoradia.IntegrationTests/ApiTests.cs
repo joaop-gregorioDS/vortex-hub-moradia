@@ -81,7 +81,7 @@ public class ApiTests(HubFixture fx) : IClassFixture<HubFixture>
     [Fact]
     public async Task Etapa_so_pode_ser_decidida_pelo_perfil_competente()
     {
-        var c = await LoginAs("caixa@demo.hub");
+        var c = await LoginAs("financeiro@demo.hub");
         // projeto 6 (Residencial Aroeira) está na Conferência documental, competência do município
         var r = await c.PostAsJsonAsync("/api/projects/6/decision", new { approve = true, opinion = "ok" });
         Assert.Equal(HttpStatusCode.Forbidden, r.StatusCode);

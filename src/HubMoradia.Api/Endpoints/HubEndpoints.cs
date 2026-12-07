@@ -424,7 +424,7 @@ public static class HubEndpoints
                 .Select(g => new { category = g.Key.DataCategory, legalBasis = g.Key.LegalBasis, operations = g.Count(), last = g.Max(a => a.At) }).ToListAsync();
             return Results.Ok(new
             {
-                roles = new { controller = "CAIXA Econômica Federal", processor = "Vortex Software (operadora)" },
+                roles = new { controller = "Agente financeiro contratante", processor = "Vortex Software (operadora)" },
                 principles = new[] { "Finalidade e adequação", "Minimização", "Segurança", "Transparência", "Prestação de contas" },
                 categories = groups,
                 measures = new[] { "RBAC por perfil e município", "MFA (TOTP)", "Trilha de auditoria encadeada por hash", "Criptografia em trânsito (TLS) e hash SHA-256 de documentos", "Dados de demonstração 100% sintéticos" },
@@ -444,7 +444,7 @@ public static class HubEndpoints
             var audited = await db.Audit.CountAsync();
             return Results.Ok(new
             {
-                note = "Linhas de base são HIPÓTESES de partida a validar com a CAIXA e os municípios no primeiro ciclo do experimento; valores medidos vêm dos dados sintéticos do protótipo.",
+                note = "Linhas de base são HIPÓTESES de partida a validar com o contratante e os municípios no primeiro ciclo do experimento; valores medidos vêm dos dados sintéticos do protótipo.",
                 indicators = new object[]
                 {
                     new { key = "retrabalho", label = "Processos com retrabalho (devolução)", unit = "%", baseline = 38.0, measured = Math.Round(rework, 1), goal = 20.0, direction = "down" },
@@ -460,12 +460,12 @@ public static class HubEndpoints
 
     private static object[] Milestones() =>
     [
-        new { n = 1, months = "Mês 1–2", name = "Descoberta, desenho do piloto e arquitetura", deliverables = "Mapeamento da jornada no município-piloto; fluxos priorizados; arquitetura e plano de segurança/LGPD", acceptance = "Workflows aprovados pela CAIXA e pelo município", pct = 8, amount = 118_400 },
+        new { n = 1, months = "Mês 1–2", name = "Descoberta, desenho do piloto e arquitetura", deliverables = "Mapeamento da jornada no município-piloto; fluxos priorizados; arquitetura e plano de segurança/LGPD", acceptance = "Workflows aprovados pelo contratante e pelo município", pct = 8, amount = 118_400 },
         new { n = 2, months = "Mês 3–4", name = "Núcleo: workflow, documentos e perfis", deliverables = "Motor de workflow configurável; gestão documental versionada; perfis e MFA; trilha de auditoria", acceptance = "Fluxo ponta a ponta executado com dados de teste", pct = 22, amount = 325_600 },
         new { n = 3, months = "Mês 5–6", name = "IA assistiva, rule-checking, APIs e webhooks", deliverables = "Checklists inteligentes; rule-checking; API pública documentada; webhooks assinados", acceptance = "≥ 90% das regras acordadas cobertas e explicáveis", pct = 22, amount = 325_600 },
         new { n = 4, months = "Mês 7–8", name = "Piloto em ambiente real (recorte municipal)", deliverables = "Operação com usuários reais do município; treinamento; suporte", acceptance = "Processos reais tramitados na plataforma", pct = 18, amount = 266_400 },
         new { n = 5, months = "Mês 9–10", name = "Módulos externos e ponto de extensão BIM/CDE/IFC", deliverables = "Ao menos 1 módulo de GovTech integrado; conector CDE/IFC opcional em piloto", acceptance = "Integração operando via API/webhooks", pct = 15, amount = 222_000 },
-        new { n = 6, months = "Mês 11–12", name = "Evidências, relatório final e transição", deliverables = "Painel de evidências; relatório de resultados; plano de escala e contrato de fornecimento", acceptance = "Relatório aceito; decisão de escala pela CAIXA", pct = 15, amount = 222_000 },
+        new { n = 6, months = "Mês 11–12", name = "Evidências, relatório final e transição", deliverables = "Painel de evidências; relatório de resultados; plano de escala e contrato de fornecimento", acceptance = "Relatório aceito; decisão de escala pelo contratante", pct = 15, amount = 222_000 },
     ];
 
     private static void AllowUpload(AppUser u, string? type)

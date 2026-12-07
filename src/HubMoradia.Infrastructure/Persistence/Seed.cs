@@ -39,7 +39,7 @@ public static class Seed
             S("concessionarias", "Anuência de concessionárias", Roles.Concessionaria, 20, ["viab_agua", "viab_energia"], "Viabilidade de água/esgoto e energia."),
             S("ambiental_ppci", "Pareceres ambiental e bombeiros", Roles.OrgaoExterno, 20, ["licenca_ambiental", "projeto_ppci"], "Competência exclusiva dos órgãos externos."),
             S("alvara", "Emissão de alvará", Roles.Analista, 5),
-            S("caixa", "Análise CAIXA para financiamento", Roles.Caixa, 10, d: "Validação de lastro documental para a operação habitacional."));
+            S("caixa", "Análise do agente financeiro", Roles.Caixa, 10, d: "Validação de lastro documental para a operação habitacional."));
         var wfHab1 = Wf(m1, "Habite-se e regularização",
             S("pedido", "Pedido de habite-se", Roles.Incorporadora, 2),
             S("vistoria", "Vistoria final", Roles.Analista, 10),
@@ -51,14 +51,14 @@ public static class Seed
             S("urbanistica", "Análise urbanística", Roles.Analista, 25),
             S("ambiental_ppci", "Pareceres ambiental e bombeiros", Roles.OrgaoExterno, 30, ["licenca_ambiental", "projeto_ppci"]),
             S("alvara", "Emissão de alvará", Roles.Analista, 8),
-            S("caixa", "Análise CAIXA para financiamento", Roles.Caixa, 12));
+            S("caixa", "Análise do agente financeiro", Roles.Caixa, 12));
         var wfLic3 = Wf(m3, "Licenciamento de empreendimento habitacional",
             S("cadastro", "Cadastro do empreendimento", Roles.Incorporadora, 3),
             S("conferencia", "Conferência documental", Roles.Analista, 10, ["matricula", "projeto_arquitetonico", "art_rrt", "certidoes"]),
             S("urbanistica", "Análise urbanística", Roles.Analista, 20),
             S("concessionarias", "Anuência de concessionárias", Roles.Concessionaria, 15, ["viab_agua", "viab_energia"]),
             S("alvara", "Emissão de alvará", Roles.Analista, 6),
-            S("caixa", "Análise CAIXA para financiamento", Roles.Caixa, 10));
+            S("caixa", "Análise do agente financeiro", Roles.Caixa, 10));
         db.Workflows.AddRange(wfLic1, wfHab1, wfLic2, wfLic3);
         await db.SaveChangesAsync();
 
@@ -66,7 +66,7 @@ public static class Seed
         { Email = email, Name = name, Role = role, MunicipalityId = mun, Organization = org, PasswordHash = Passwords.Hash(DemoPassword), TotpSecret = Totp.NewSecret() };
         db.Users.AddRange(
             U("gestor@demo.hub", "Gestora do Hub (demo)", Roles.Gestor),
-            U("caixa@demo.hub", "Analista CAIXA (demo)", Roles.Caixa),
+            U("financeiro@demo.hub", "Analista do Agente Financeiro (demo)", Roles.Caixa),
             U("analista@vilanova.demo", "Analista Municipal — Vila Nova (demo)", Roles.Analista, m1.Id),
             U("analista@santaaurora.demo", "Analista Municipal — Santa Aurora (demo)", Roles.Analista, m2.Id),
             U("analista@portoverde.demo", "Analista Municipal — Porto Verde (demo)", Roles.Analista, m3.Id),
